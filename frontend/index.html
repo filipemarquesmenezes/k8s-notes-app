@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>K8s Notes Studio</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-brand">
+      <span class="cluster-dot" id="healthDot" title="Checking backend status"></span>
+      <h1>K8s Notes Studio</h1>
+      <span class="namespace-pill">ns: notes-system</span>
+    </div>
+    <div class="topbar-controls">
+      <input
+        id="filterBox"
+        type="search"
+        placeholder="Filter notes by title or body..."
+        aria-label="Filter notes"
+      />
+      <button id="refreshBtn" type="button" class="btn-ghost">Sync</button>
+    </div>
+  </header>
+
+  <main class="workspace-grid">
+    <section class="composer-panel" aria-labelledby="editorHeading">
+      <div class="panel-header">
+        <h2 id="editorHeading">Create Note</h2>
+        <button id="cancelEditBtn" type="button" class="btn-ghost hidden">Cancel Edit</button>
+      </div>
+
+      <form id="noteEditorForm" novalidate>
+        <input type="hidden" id="editingNoteId" value="" />
+
+        <label class="field-group" for="titleField">
+          <span>Title</span>
+          <input
+            id="titleField"
+            name="title"
+            type="text"
+            maxlength="200"
+            placeholder="e.g. Rollout checklist for staging"
+            required
+          />
+        </label>
+
+        <label class="field-group" for="contentField">
+          <span>Details</span>
+          <textarea
+            id="contentField"
+            name="content"
+            rows="7"
+            placeholder="Write markdown or plain-text details stored in PostgreSQL..."
+          ></textarea>
+        </label>
+
+        <p id="formFeedback" class="feedback-banner hidden" role="alert"></p>
+
+        <div class="form-actions">
+          <button id="submitNoteBtn" type="submit" class="btn-primary">Save Note</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="catalog-panel" aria-labelledby="catalogHeading">
+      <div class="panel-header">
+        <h2 id="catalogHeading">Stored Notes</h2>
+        <span id="noteCounter" class="count-badge">0 items</span>
+      </div>
+
+      <div id="emptyNotice" class="empty-box hidden">
+        <p>No notes found in PostgreSQL yet. Use the editor on the left to add your first note.</p>
+      </div>
+
+      <div id="notesDeck" class="notes-deck" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>
